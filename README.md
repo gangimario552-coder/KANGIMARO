@@ -1,192 +1,46 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b12">
-<title>VOIDCTRL — Control Center v0.4.1</title>
-<style>
-:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;--text:#edf1ff;--muted:#8993ad;--violet:#8b6cff;--cyan:#55d8e8;--green:#58dfaa;--red:#ff6e86}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#242044 0,transparent 38%),radial-gradient(ellipse at 100% 25%,#102b3a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#080b14;font-weight:1000;box-shadow:0 0 30px #8b6cff55}.brand h1{font-size:18px;letter-spacing:.16em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;background:#101522bb}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
-.layout{display:grid;grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);gap:18px}.card{background:linear-gradient(145deg,#151b2aee,#0f1420ee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0004;animation:rise .65s both;backdrop-filter:blur(12px)}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.22s}.wide{grid-column:1/-1}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:800}.title{font-size:22px;margin:6px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0}.authbox{display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:14px 16px;margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0b101b}.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#343d5a,#171d2d);display:grid;place-items:center;font-size:22px;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}.usercopy{min-width:0}.username{font-weight:800;overflow-wrap:anywhere;word-break:break-word}.userhint{font-size:12px;color:var(--muted);overflow-wrap:anywhere;word-break:break-word;line-height:1.5}.authbox .avatar{grid-column:auto;grid-row:auto}.authbox #loginBtn,.authbox #logoutBtn{grid-column:auto;grid-row:auto;width:auto;min-width:0;white-space:normal}.primary{background:linear-gradient(100deg,var(--violet),#5c9dff);padding:12px 17px;border-radius:12px;font-weight:800;box-shadow:0 8px 24px #735dff33;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.ghost{background:#1b2334;border:1px solid var(--line);padding:10px 14px;border-radius:11px;color:#cbd3e9}.ghost:hover{border-color:#63739a}.danger{color:#ff9bab}.status{margin-top:14px;color:var(--muted);font-size:12px;min-height:20px}.status.error{color:var(--red)}.status.ok{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.stat{padding:15px;border-radius:14px;background:#0b101b;border:1px solid var(--line)}.stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:11px}.list{display:grid;gap:10px;margin-top:17px}.row{display:flex;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#0c111d;font-size:13px}.tag{font-size:10px;color:var(--cyan);border:1px solid #2a5362;padding:3px 8px;border-radius:99px;white-space:nowrap}.terminal{background:#080c14;border:1px solid #273047;border-radius:14px;overflow:hidden;margin-top:16px}.termhead{padding:10px 13px;border-bottom:1px solid #222b3e;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}.output{padding:14px;min-height:120px;max-height:220px;overflow:auto;font:12px/1.8 ui-monospace,monospace;color:#aebbd7}.output .good{color:var(--green)}.output .warn{color:#ffc66d}.command{display:flex;border-top:1px solid #222b3e}.command span{padding:12px;color:var(--cyan);font-family:monospace}.command input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:12px 8px}.command button{background:#202941;padding:0 17px;color:#dce5ff}.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:13px}.server-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}.guild-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.guild-card{display:flex;align-items:center;gap:12px;padding:12px;background:#0b101b;border:1px solid var(--line);border-radius:14px;text-align:left;min-width:0;transition:.18s}.guild-card:hover{border-color:#6572a0;transform:translateY(-2px)}.guild-card.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #55d8e855,0 0 22px #55d8e81a}.guild-icon{width:42px;height:42px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#333b59,#1b2336);font-weight:800;overflow:hidden}.guild-icon img{width:100%;height:100%;object-fit:cover}.guild-meta{min-width:0;flex:1}.guild-name{font-weight:750;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.guild-sub{font-size:10px;color:var(--muted);margin-top:3px}.empty{grid-column:1/-1;border:1px dashed #34405a;border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;color:#66718b;font-size:11px;padding:24px 0 8px}.hide{display:none!important}
-@media(max-width:760px){.shell{padding:15px}.layout{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.card{padding:18px}.authbox{gap:12px;padding:13px}.authbox #loginBtn,.authbox #logoutBtn{font-size:13px;padding:11px 8px}.title{font-size:20px}}
-@media(max-width:420px){.authbox{grid-template-columns:46px minmax(0,1fr);gap:10px}.authbox .avatar{width:46px;height:46px}.authbox #loginBtn,.authbox #logoutBtn{font-size:12px;padding:10px 6px}.userhint{font-size:11px}}\n 
-.authbox{display:flex;flex-direction:column;align-items:stretch;gap:15px}
-.profile-row{display:flex;align-items:center;gap:15px;min-width:0}
-.profile-row .avatar{flex:0 0 54px}
-.profile-row .usercopy{flex:1;min-width:0}
-.username{font-size:15px;line-height:1.45;overflow-wrap:anywhere;word-break:normal}
-.userhint{overflow-wrap:anywhere;word-break:break-word}
-.auth-actions{display:flex;gap:10px;width:100%}
-.auth-actions button{flex:1;min-width:0;white-space:normal;word-break:keep-all}
-.server-search{width:100%;margin:0 0 13px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);outline:none;background:#0b101b;color:var(--text)}
-.server-search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d8e81c}
-.server-detail{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#0b101b;min-height:76px}
-.detail-title{font-weight:800;margin-bottom:5px}
-.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.detail-chip{font-size:11px;color:#cbd3e9;border:1px solid #303b54;border-radius:999px;padding:5px 9px}
-@media(max-width:420px){.profile-row .avatar{flex-basis:46px;width:46px;height:46px}.auth-actions button{font-size:13px;padding:11px 8px}}
-
-/* v0.4.1 layout reset: prevent old grid rules from collapsing profile text */
-.authbox{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%;min-width:0}
-.profile-row{display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:center!important;column-gap:14px!important;width:100%!important;min-width:0!important}
-.profile-row .avatar{grid-column:1!important;grid-row:1!important;width:54px!important;height:54px!important;min-width:54px!important}
-.profile-row .usercopy{grid-column:2!important;grid-row:1!important;display:block!important;width:auto!important;min-width:0!important;max-width:100%!important}
-.profile-row .username,.profile-row .userhint{display:block!important;width:auto!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
-.auth-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;min-width:0!important}
-.auth-actions button{display:block!important;width:100%!important;min-width:0!important;white-space:normal!important;word-break:normal!important}
-@media(max-width:420px){.profile-row{grid-template-columns:46px minmax(0,1fr)!important;column-gap:10px!important}.profile-row .avatar{width:46px!important;height:46px!important;min-width:46px!important}.auth-actions button{font-size:13px!important;padding:11px 6px!important}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header class="top">
- <div class="brand"><div class="mark">V</div><div><h1>VOIDCTRL</h1><small>PERSONAL CONTROL CENTER</small></div></div>
- <div class="topright"><div class="pill"><i class="dot"></i>FRONTEND ONLINE</div><div class="pill">BUILD 0.4.1</div></div>
-</header>
-<main class="layout">
-<section class="card">
- <div class="eyebrow">ACCOUNT / AUTHENTICATION</div><h2 class="title">Discord Connection</h2><p class="sub">Discordアカウントを安全に接続して、プロフィールを表示します。</p>
- <div class="authbox">
-  <div class="profile-row">
-   <div class="avatar" id="avatar">V</div>
-   <div class="usercopy"><div class="username" id="username">未接続</div><div class="userhint" id="userhint">Discordアカウントが接続されていません</div></div>
-  </div>
-  <div class="auth-actions">
-   <button class="primary" id="loginBtn">権限を更新</button>
-   <button class="ghost hide" id="logoutBtn">ログアウト</button>
-  </div>
- </div>
- <div class="status" id="authStatus">接続すると、Discordのユーザー名とアイコンがここに表示されます。</div>
- <div class="note">取得する権限：<b>identify / guilds</b>（基本プロフィールと参加サーバーの基本情報）。パスワードやClient Secretを入力する必要はありません。</div>
-</section>
-<section class="card">
- <div class="eyebrow">SYSTEM OVERVIEW</div><h2 class="title">Control Status</h2><p class="sub">現在の接続状態</p>
- <div class="stats"><div class="stat"><b id="connectionStat">OFFLINE</b><span>DISCORD AUTH</span></div><div class="stat"><b>READY</b><span>VOIDCTRL CORE</span></div></div>
- <div class="list"><div class="row"><span>OAuth2</span><span class="tag">PKCE / S256</span></div><div class="row"><span>Scopes</span><span class="tag">IDENTIFY + GUILDS</span></div><div class="row"><span>Server data</span><span class="tag">READ ONLY</span></div></div>
-</section>
-<section class="card wide">
- <div class="eyebrow">DISCORD / YOUR SERVERS</div><h2 class="title">Server Browser</h2>
- <p class="sub">あなたが参加しているサーバーの基本情報を表示します。サーバーを選択すると現在の選択状態に反映されます。</p>
- <div class="server-toolbar"><span class="sub" id="guildCount">未取得</span><button class="ghost" id="refreshGuilds">一覧を更新</button></div>
- <input class="server-search" id="serverSearch" type="search" placeholder="サーバー名で検索…" autocomplete="off">
- <div class="guild-grid" id="guildGrid"><div class="empty">Discordに接続して「権限を更新」を押してください。</div></div>
- <div class="server-detail" id="serverDetail"><div class="detail-title">サーバー未選択</div><div class="sub">一覧からサーバーを選択すると詳細が表示されます。</div></div>
- <div class="status" id="guildStatus"></div>
- <div class="note">この一覧は表示・選択用です。ここからサーバー内のメッセージを読み取ったり、通常アカウントを自動操作したりはしません。</div>
-</section>
-<section class="card wide">
- <div class="eyebrow">COMMAND CONSOLE</div><h2 class="title">Terminal</h2><p class="sub">コマンドを入力してVOIDCTRLの状態を確認できます。</p>
- <div class="terminal"><div class="termhead"><span>VOIDCTRL TERMINAL</span><span>LOCAL SESSION</span></div><div class="output" id="output"><div><span class="good">[SYSTEM]</span> VOIDCTRL initialized.</div><div>[INFO] Type <b>/help</b> to view available commands.</div></div><form class="command" id="commandForm"><span>›</span><input id="commandInput" autocomplete="off" placeholder="コマンドを入力…"><button>実行</button></form></div>
- <p class="note">現在はログインとプロフィール表示の土台です。Discordの通常アカウントを自動操作する機能は含まれていません。</p>
-</section>
-<section class="card wide">
- <div class="eyebrow">NEXT MODULES</div><h2 class="title">Development Pipeline</h2><div class="list">
-  <div class="row"><span>01 — Discord OAuth2 login</span><span class="tag">THIS BUILD</span></div>
-  <div class="row"><span>02 — Profile display</span><span class="tag">THIS BUILD</span></div>
-  <div class="row"><span>03 — Server list via authorized API scope</span><span class="tag">PLANNED</span></div>
-  <div class="row"><span>04 — Further API features</span><span class="tag">REVIEW REQUIRED</span></div>
- </div>
-</section>
-</main><footer class="footer">VOIDCTRL © 2026 · BUILT FOR PERSONAL PROJECTS</footer>
-</div>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VOIDCTRL</title><style>
+:root{--bg:#090b12;--p:#111522;--p2:#171d2d;--b:#252d40;--t:#edf1ff;--m:#8791aa;--a:#8b6cff;--g:#42d6a0;--r:#ff647c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24204a,transparent 35%),var(--bg);color:var(--t);font-family:Arial,"Noto Sans JP",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0c0f19;border-right:1px solid var(--b);padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}.logo{font-size:23px;font-weight:900;letter-spacing:3px;padding:5px 10px 28px}.logo span{color:var(--a)}.nav-area{display:flex;flex-direction:column}.nav-label{color:var(--m);font-size:10px;letter-spacing:2px;padding:15px 10px 8px}.nav-button{width:100%;border:0;background:transparent;color:#aeb7cc;padding:12px;border-radius:9px;text-align:left;margin:3px 0}.nav-button:hover,.nav-button.active{background:#24213d;color:white}.nav-button.active{border-left:3px solid var(--a)}.sidebar-bottom{margin-top:auto;padding-top:20px}.connection{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:12px;font-size:12px;color:var(--m)}.dot{display:inline-block;width:7px;height:7px;background:var(--r);border-radius:50%;margin-right:7px}.dot.online{background:var(--g)}.main{flex:1;min-width:0;padding:28px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.page-title{font-size:23px;font-weight:800}.page-subtitle{color:var(--m);font-size:12px;margin-top:5px}.top-actions{display:flex;align-items:center;gap:10px}.status-badge{background:#172b2a;color:var(--g);border:1px solid #28544a;border-radius:30px;padding:7px 12px;font-size:11px}.primary{background:linear-gradient(120deg,var(--a),#5b8cff);color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}.primary:hover{filter:brightness(1.15);transform:translateY(-1px)}.secondary{background:var(--p2);color:var(--t);border:1px solid var(--b);padding:10px 14px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{background:linear-gradient(145deg,#151a29,#101421);border:1px solid var(--b);border-radius:13px;padding:20px;min-width:0}.card-title{color:var(--m);font-size:12px;margin-bottom:17px;letter-spacing:.5px}.card h2{margin:0;font-size:23px}.card p{color:var(--m);font-size:12px;line-height:1.7}.profile-row{display:flex;align-items:center;gap:15px;min-width:0}.avatar{width:65px;height:65px;border-radius:50%;background:#282c40;object-fit:cover;flex-shrink:0}.profile-info{min-width:0}.profile-name{font-size:18px;font-weight:bold;overflow-wrap:anywhere}.profile-id{font-size:11px;color:var(--m);margin-top:5px;overflow-wrap:anywhere}.full{grid-column:1/-1}.server-tools{display:flex;gap:10px;margin-bottom:15px}.search{width:100%;min-width:0;background:#0c101b;border:1px solid var(--b);color:white;padding:12px;border-radius:8px;outline:none}.search:focus{border-color:var(--a)}.server-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.server-item{background:#0e1320;border:1px solid var(--b);border-radius:10px;padding:12px;display:flex;align-items:center;gap:11px;cursor:pointer;min-width:0}.server-item:hover,.server-item.selected{border-color:var(--a);background:#24213d}.server-icon{width:43px;height:43px;border-radius:12px;background:#292e42;object-fit:cover;flex-shrink:0;display:grid;place-items:center;font-weight:bold}.server-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}.server-id{color:var(--m);font-size:10px;margin-top:5px;overflow-wrap:anywhere}.server-details{margin-top:15px;padding:15px;border-radius:10px;background:#0c101b;border:1px solid var(--b);display:none}.server-details.show{display:block}.console{background:#080b12;border:1px solid #242b3b;border-radius:10px;overflow:hidden}.console-header{padding:11px 14px;background:#141927;color:var(--m);font-size:11px;border-bottom:1px solid var(--b)}.console-output{height:190px;overflow-y:auto;padding:13px;font-family:monospace;font-size:12px;line-height:1.8;color:#b6c1d9;white-space:pre-wrap;overflow-wrap:anywhere}.console-line{margin-bottom:4px}.console-line.error{color:var(--r)}.console-line.success{color:var(--g)}.console-input-row{display:flex;border-top:1px solid var(--b)}.console-input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:white;padding:13px;font-family:monospace}.console-send{border:0;background:#24213d;color:white;padding:0 18px}.empty{color:var(--m);font-size:13px;padding:25px 5px;text-align:center}.hidden{display:none!important}.notice{padding:12px;background:#201d35;border:1px solid #39315e;color:#c9c0ff;border-radius:8px;font-size:12px;line-height:1.7;margin-bottom:15px}@media(max-width:750px){.app{display:block}.sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--b)}.logo{padding:5px 8px 12px;font-size:20px}.nav-label,.sidebar-bottom{display:none}.nav-area{display:flex;gap:5px;overflow-x:auto}.nav-button{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:12px}.main{padding:18px 13px}.topbar{align-items:flex-start}.page-title{font-size:19px}.status-badge{display:none}.grid{grid-template-columns:1fr}.full{grid-column:auto}.server-list{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app"><aside class="sidebar"><div class="logo">VOID<span>CTRL</span></div><div class="nav-area"><button class="nav-button active" data-page="dashboard">⌂ ダッシュボード</button><button class="nav-button" data-page="servers">▣ サーバー</button><button class="nav-button" data-page="console">⌘ コンソール</button></div><div class="sidebar-bottom"><div class="connection"><div><span class="dot" id="connectionDot"></span><span id="connectionText">未接続</span></div><div style="margin-top:8px">VOIDCTRL SYSTEM</div></div></div></aside>
+<main class="main"><header class="topbar"><div><div class="page-title" id="pageTitle">ダッシュボード</div><div class="page-subtitle">VOIDCTRL CONTROL PANEL</div></div><div class="top-actions"><div class="status-badge">● SYSTEM READY</div><button class="primary" id="loginButton">Discord連携</button></div></header>
+<div class="notice" id="notice">Discordアカウントを連携すると、プロフィールと参加サーバーの情報を取得できます。</div>
+<section id="dashboardPage"><div class="grid">
+<div class="card"><div class="card-title">ACCOUNT STATUS</div><div class="profile-row"><img class="avatar" id="profileAvatar" alt="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png"><div class="profile-info"><div class="profile-name" id="profileName">未接続</div><div class="profile-id" id="profileId">Discordアカウントを連携してください</div></div></div><p id="profileStatus">アカウント情報はまだ取得されていません。</p></div>
+<div class="card"><div class="card-title">SERVER OVERVIEW</div><h2 id="serverCount">0</h2><p>取得した参加サーバー数</p></div>
+<div class="card"><div class="card-title">SELECTED SERVER</div><h2 id="selectedServerName" style="font-size:18px">未選択</h2><p id="selectedServerId">サーバーを選択してください。</p></div>
+<div class="card"><div class="card-title">CONNECTION</div><h2 id="connectionStatus" style="font-size:18px">OFFLINE</h2><p>Discord OAuth2 接続状態</p></div>
+<div class="card full"><div class="card-title">QUICK COMMANDS</div><p>/help　コマンド一覧<br>/profile　プロフィール表示<br>/servers　サーバー一覧<br>/select サーバーID　サーバー選択<br>/clear　コンソール消去</p><button class="secondary" id="openConsole">コンソールを開く</button></div>
+</div></section>
+<section id="serversPage" class="hidden"><div class="card"><div class="card-title">YOUR DISCORD SERVERS</div><div class="server-tools"><input class="search" id="serverSearch" placeholder="サーバー名・IDで検索..."><button class="secondary" id="reloadServers">更新</button></div><div class="server-list" id="serverList"><div class="empty">Discordアカウントを連携してください。</div></div><div class="server-details" id="serverDetails"><div class="card-title">SELECTED SERVER INFORMATION</div><h3 id="detailName">---</h3><p id="detailId">---</p><p id="detailOwner">---</p></div></div></section>
+<section id="consolePage" class="hidden"><div class="card"><div class="card-title">VOIDCTRL TERMINAL</div><div class="console"><div class="console-header">VOIDCTRL COMMAND LINE INTERFACE</div><div class="console-output" id="consoleOutput"><div class="console-line success">VOIDCTRL SYSTEM INITIALIZED.</div><div class="console-line">Type /help to view available commands.</div></div><form class="console-input-row" id="consoleForm"><input class="console-input" id="consoleInput" placeholder="コマンドを入力..." autocomplete="off"><button class="console-send" type="submit">実行</button></form></div></div></section>
+</main></div>
 <script>
-const CLIENT_ID = "1578989202706534490";
-const REDIRECT_URI = "https://gangimario552-coder.github.io/KANGIMARO/";
-const API = "https://discord.com/api/v10";
-const OAUTH_SCOPES = "identify guilds";
-let guilds = [];
-let selectedGuild = null;
-const $ = id => document.getElementById(id);
-let accessToken = sessionStorage.getItem("voidctrl_access_token") || "";
-
-function setStatus(message, type="") { $("authStatus").textContent=message; $("authStatus").className="status "+type; }
-function log(message, cls="") { const d=document.createElement("div"); if(cls){const s=document.createElement("span");s.className=cls;s.textContent="[SYSTEM] ";d.append(s);} d.append(document.createTextNode(message));$("output").append(d);$("output").scrollTop=$("output").scrollHeight; }
-function b64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
-function randomString(n=64){const a=new Uint8Array(n);crypto.getRandomValues(a);return b64url(a);}
-async function sha256(s){return await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));}
-async function startLogin(){
- try{
-  setStatus("Discordの認証画面へ移動しています…");
-  if(!crypto.subtle) throw new Error("安全な接続（HTTPS）が必要です。GitHub PagesのURLから開いてください。");
-  const verifier=randomString(64), state=randomString(24), challenge=b64url(await sha256(verifier));
-  sessionStorage.setItem("voidctrl_pkce_verifier",verifier);
-  sessionStorage.setItem("voidctrl_oauth_state",state);
-  const u=new URL("https://discord.com/oauth2/authorize");
-  u.search=new URLSearchParams({client_id:CLIENT_ID,response_type:"code",redirect_uri:REDIRECT_URI,scope:OAUTH_SCOPES,state,code_challenge:challenge,prompt:"consent",code_challenge_method:"S256"});
-  location.href=u.toString();
- }catch(e){setStatus(e.message,"error");}
-}
-async function handleCallback(){
- const q=new URLSearchParams(location.search), code=q.get("code"), returnedState=q.get("state"), err=q.get("error");
- if(err){setStatus("Discordログインがキャンセルされたか、承認されませんでした。","error");history.replaceState({},document.title,REDIRECT_URI);return;}
- if(!code)return;
- const savedState=sessionStorage.getItem("voidctrl_oauth_state"), verifier=sessionStorage.getItem("voidctrl_pkce_verifier");
- history.replaceState({},document.title,REDIRECT_URI);
- if(!savedState||!returnedState||savedState!==returnedState){setStatus("認証確認に失敗しました。最初から接続し直してください。","error");return;}
- if(!verifier){setStatus("認証情報が見つかりません。もう一度接続してください。","error");return;}
- try{
-  setStatus("Discordと接続しています…");
-  const body=new URLSearchParams({client_id:CLIENT_ID,grant_type:"authorization_code",code,redirect_uri:REDIRECT_URI,code_verifier:verifier});
-  const response=await fetch("https://discord.com/api/oauth2/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
-  const tokenData=await response.json();
-  if(!response.ok)throw new Error(tokenData.error_description||tokenData.error||"トークン取得に失敗しました。");
-  accessToken=tokenData.access_token;
-  sessionStorage.setItem("voidctrl_access_token",accessToken);
-  sessionStorage.removeItem("voidctrl_pkce_verifier");sessionStorage.removeItem("voidctrl_oauth_state");
-  await loadProfile();
-  await loadGuilds();
- }catch(e){setStatus("接続できませんでした: "+e.message,"error");log("OAuth error: "+e.message,"warn");}
-}
-async function loadProfile(){
- if(!accessToken)return;
- try{
-  const r=await fetch(API+"/users/@me",{headers:{Authorization:"Bearer "+accessToken}});
-  const user=await r.json();
-  if(!r.ok)throw new Error(user.message||"プロフィールを取得できませんでした。");
-  $("username").textContent=user.username||"Discordユーザー";
-  $("userhint").textContent="@"+user.username+" · ID "+user.id;
-  $("avatar").innerHTML="";
-  if(user.avatar){const img=document.createElement("img");img.alt="Discord avatar";img.src=`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;$("avatar").append(img);}
-  else $("avatar").textContent=(user.username||"D").slice(0,1).toUpperCase();
-  $("loginBtn").classList.remove("hide");$("loginBtn").textContent="権限を更新";$("logoutBtn").classList.remove("hide");
-  $("connectionStat").textContent="ONLINE";setStatus("Discordアカウントに接続しました。プロフィールを取得できました。","ok");
-  log("Discord profile connected: @"+user.username,"good");
- }catch(e){sessionStorage.removeItem("voidctrl_access_token");accessToken="";$("connectionStat").textContent="OFFLINE";setStatus("プロフィール取得に失敗しました。再接続してください。","error");}
-}
-async function loadGuilds(){
- if(!accessToken){$("guildCount").textContent="未接続";return;}
- $("guildStatus").textContent="サーバー一覧を取得しています…";
- try{
-  const r=await fetch(API+"/users/@me/guilds?limit=200",{headers:{Authorization:"Bearer "+accessToken}});
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.message||"サーバー一覧を取得できませんでした。");
-  guilds=Array.isArray(data)?data:[];
-  if(selectedGuild&&!guilds.some(g=>g.id===selectedGuild.id))selectedGuild=null;
-  renderGuilds();
-  $("guildCount").textContent=`${guilds.length} 件のサーバー`;
-  $("guildStatus").textContent=guilds.length?"サーバー一覧を取得しました。":"参加サーバーが見つかりませんでした。";
-  log(`Guild list loaded: ${guilds.length} server(s).`,"good");
- }catch(e){
-  $("guildStatus").textContent="取得できませんでした。権限が更新されているか確認して、再接続してください。";
-  $("guildCount").textContent="取得失敗";
-  log("Guild list error: "+e.message,"warn");
- }
-}
-function renderGuilds(){
- const grid=$("guildGrid");grid.innerHTML="";
- const query=($("serverSearch")?.value||"").trim().toLocaleLowerCase();
- const visible=guilds.filter(g=>(g.name||"").toLocaleLowerCase().includes(query));
- if(!guilds.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="表示できるサーバーがありません。";grid.append(empty);renderServerDetail();return;}
- if(!visible.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="一致するサーバーがありません。";grid.append(empty);renderServerDetail();return;}
- visible.forEach(g=>{
-  const btn=document.createElement("button");btn.className="guild-card"+(selectedGuild?.id===g.id?" selected":"");btn.type="button";
-  const icon=document.createElement("div");icon.className="guild-icon";
-  if(g.icon){const img=document.createElement("img");img.alt="";img.src=`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=96`;img.onerror=()=>{icon.textContent=(g.name||"?").slice(0,1);};icon.append(img);}
-  else icon.textContent=(g.name||"?").slice(0,1).toUpperCase();
-  const meta=document.createElement("div");meta.className="guild-meta";
-  const name=document.createElement("div");name.className="guild-name";name.textContent=g.name||"名称不明";
-  const sub=document.createElement("div");sub.className="guild-sub";sub.textContent=(g.owner?"オーナー":"参加メンバー")+" · ID "+g.id;
-  meta.append(name,sub);btn.append(icon,meta);
-  btn.addEventListener("click",()=>{selectedGuild=g;render
+"use strict";
+const CLIENT_ID="1578989202706534490",REDIRECT_URI="https://gangimario552-coder.github.io/KANGIMARO/",API_BASE="https://discord.com/api/v10",SCOPES="identify guilds";
+let accessToken=sessionStorage.getItem("voidctrl_token")||null,currentUser=null,guilds=[],selectedGuild=null;
+const $=id=>document.getElementById(id);
+function log(message,type=""){const line=document.createElement("div");line.className="console-line "+type;line.textContent=message;$("consoleOutput").appendChild(line);$("consoleOutput").scrollTop=$("consoleOutput").scrollHeight}
+function setConnection(connected){$("connectionDot").classList.toggle("online",connected);$("connectionText").textContent=connected?"Discord接続済み":"未接続";$("connectionStatus").textContent=connected?"ONLINE":"OFFLINE";$("loginButton").textContent=connected?"連携解除":"Discord連携"}
+function showPage(page){const pages={dashboard:"dashboardPage",servers:"serversPage",console:"consolePage"};Object.entries(pages).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==page));document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent={dashboard:"ダッシュボード",servers:"サーバー管理",console:"コンソール"}[page]}
+document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("openConsole").addEventListener("click",()=>showPage("console"));
+function randomString(length=64){const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",bytes=crypto.getRandomValues(new Uint8Array(length));return Array.from(bytes).map(b=>chars[b%chars.length]).join("")}
+async function sha256(text){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))}
+function base64url(buffer){return btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+async function login(){try{if(!crypto.subtle)throw Error("HTTPS環境で開いてください。");const verifier=randomString(),state=randomString(32),challenge=base64url(await sha256(verifier));sessionStorage.setItem("voidctrl_verifier",verifier);sessionStorage.setItem("voidctrl_state",state);const params=new URLSearchParams({client_id:CLIENT_ID,response_type:"code",redirect_uri:REDIRECT_URI,scope:SCOPES,state,code_challenge:challenge,code_challenge_method:"S256"});location.href="https://discord.com/oauth2/authorize?"+params}catch(e){log("LOGIN ERROR: "+e.message,"error");alert(e.message)}}
+async function handleCallback(){const p=new URLSearchParams(location.search),code=p.get("code"),state=p.get("state"),oauthError=p.get("error");if(oauthError){log("Discord authorization failed: "+oauthError,"error");cleanURL();return}if(!code)return;const saved=sessionStorage.getItem("voidctrl_state"),verifier=sessionStorage.getItem("voidctrl_verifier");if(!saved||state!==saved||!verifier){log("SECURITY ERROR: OAuth state mismatch.","error");cleanURL();return}try{log("Discord authorization received...");const body=new URLSearchParams({client_id:CLIENT_ID,grant_type:"authorization_code",code,redirect_uri:REDIRECT_URI,code_verifier:verifier});const res=await fetch(API_BASE+"/oauth2/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});const data=await res.json();if(!res.ok)throw Error(data.error_description||data.error||"Token exchange failed");accessToken=data.access_token;sessionStorage.setItem("voidctrl_token",accessToken);sessionStorage.removeItem("voidctrl_verifier");sessionStorage.removeItem("voidctrl_state");cleanURL();log("Discord authentication successful.","success");await loadDiscordData()}catch(e){log("OAUTH ERROR: "+e.message,"error");cleanURL()}}
+function cleanURL(){history.replaceState({},document.title,REDIRECT_URI)}
+async function discordRequest(path){if(!accessToken)throw Error("Discord is not connected.");const res=await fetch(API_BASE+path,{headers:{Authorization:"Bearer "+accessToken}});if(res.status===401){logout();throw Error("認証期限が切れました。再連携してください。")}const data=await res.json();if(!res.ok)throw Error(data.message||"Discord API request failed.");return data}
+async function loadDiscordData(){try{$("notice").classList.add("hidden");const [user,servers]=await Promise.all([discordRequest("/users/@me"),discordRequest("/users/@me/guilds")]);currentUser=user;guilds=servers;renderProfile();renderServers();setConnection(true);log("Account loaded: "+user.username,"success");log("Servers loaded: "+guilds.length,"success")}catch(e){log("DATA ERROR: "+e.message,"error")}}
+function renderProfile(){if(!currentUser)return;const url=currentUser.avatar?`https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png?size=128`:`https://cdn.discordapp.com/embed/avatars/${Number(currentUser.id)%6}.png`;$("profileAvatar").src=url;$("profileName").textContent=currentUser.global_name||currentUser.username;$("profileId").textContent="ID: "+currentUser.id;$("profileStatus").textContent="Discordアカウントと正常に接続されています。";$("serverCount").textContent=guilds.length}
+function renderServers(){const list=$("serverList"),keyword=$("serverSearch").value.toLowerCase();list.replaceChildren();const filtered=guilds.filter(s=>s.name.toLowerCase().includes(keyword)||s.id.includes(keyword));if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=guilds.length?"該当するサーバーがありません。":"参加サーバーがありません。";list.appendChild(empty);return}filtered.forEach(server=>{const item=document.createElement("div");item.className="server-item"+(selectedGuild?.id===server.id?" selected":"");const icon=server.icon?document.createElement("img"):document.createElement("div");icon.className="server-icon";if(server.icon){icon.alt="";icon.src=`https://cdn.discordapp.com/icons/${server.id}/${server.icon}.png?size=96`}else icon.textContent=server.name.slice(0,1);const info=document.createElement("div");info.style.minWidth="0";const name=document.createElement("div");name.className="server-name";name.textContent=server.name;const id=document.createElement("div");id.className="server-id";id.textContent=server.id;info.append(name,id);item.append(icon,info);item.addEventListener("click",()=>selectServer(server.id));list.appendChild(item)})}
+function selectServer(id){const server=guilds.find(s=>s.id===id);if(!server){log("SERVER NOT FOUND: "+id,"error");return}selectedGuild=server;$("selectedServerName").textContent=server.name;$("selectedServerId").textContent="ID: "+server.id;$("detailName").textContent=server.name;$("detailId").textContent="Server ID: "+server.id;$("detailOwner").textContent=server.owner?"あなたはこのサーバーの所有者です。":"参加サーバー";$("serverDetails").classList.add("show");renderServers();log("Selected server: "+server.name,"success")}
+$("serverSearch").addEventListener("input",renderServers);
+$("reloadServers").addEventListener("click",async()=>{if(!accessToken){log("Discordに接続してください。","error");return}try{guilds=await discordRequest("/users/@me/guilds");renderServers();$("serverCount").textContent=guilds.length;log("Server list updated.","success")}catch(e){log(e.message,"error")}});
+function executeCommand(raw){const input=raw.trim();if(!input)return;log("> "+input);const parts=input.split(/\s+/),command=parts[0].toLowerCase(),arg=parts.slice(1).join(" ");switch(command){case"/help":log("AVAILABLE COMMANDS:");log("/help - コマンド一覧");log("/profile - プロフィール情報");log("/servers - サーバー一覧");log("/select <ID> - サーバー選択");log("/clear - コンソール消去");log("/status - 接続状態");log("/logout - Discord連携解除");break;case"/profile":if(!currentUser){log("Discordに接続されていません。","error");break}log("USERNAME: "+currentUser.username);log("DISPLAY NAME: "+(currentUser.global_name||currentUser.username));log("USER ID: "+currentUser.id);break;case"/servers":if(!guilds.length){log("サーバー情報がありません。","error");break}log("SERVER LIST:");guilds.forEach(s=>log(s.name+" | "+s.id));break;case"/select":if(!arg){log("使用方法: /select サーバーID","error");break}selectServer(arg);break;case"/status":log("CONNECTION: "+(accessToken?"ONLINE":"OFFLINE"));log("SERVERS: "+guilds.length);break;case"/clear":$("consoleOutput").replaceChildren();break;case"/logout":logout();break;default:log("UNKNOWN COMMAND. /help を確認してください。","error")}}
+$("consoleForm").addEventListener("submit",e=>{e.preventDefault();const input=$("consoleInput"),command=input.value;input.value="";executeCommand(command)});
+function logout(){accessToken=null;currentUser=null;guilds=[];selectedGuild=null;["voidctrl_token","voidctrl_verifier","voidctrl_state"].forEach(k=>sessionStorage.removeItem(k));$("profileName").textContent="未接続";$("profileId").textContent="Discordアカウントを連携してください";$("profileStatus").textContent="アカウント情報はまだ取得されていません。";$("profileAvatar").src="https://cdn.discordapp.com/embed/avatars/0.png";$("serverCount").textContent="0";$("selectedServerName").textContent="未選択";$("selectedServerId").textContent="サーバーを選択してください。";$("serverList").replaceChildren();const empty=document.createElement("div");empty.className="empty";empty.textContent="Discordアカウントを連携してください。";$("serverList").appendChild(empty);$("serverDetails").classList.remove("show");setConnection(false);$("notice").classList.remove("hidden");log("Discord connection closed.","success")}
+$("loginButton").addEventListener("click",()=>accessToken?logout():login());
+async function initialize(){setConnection(false);await handleCallback();if(accessToken)await loadDiscordData()}
+initialize();
+</script></body></html>
